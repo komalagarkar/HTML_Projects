@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Quiz</title>
+    <link rel="stylesheet" href="myfirststyle.css">
+    <style>
+        .question {
+            display: none;
+        }
+        .active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Quick Quiz</h2>
+
+<!-- Question 1 -->
+<div class="question active">
+    <p>1. HTML ka full form kya hai?</p>
+    <input type="radio" name="q1"> Hyper Text Markup Language<br>
+    <input type="radio" name="q1"> High Text Making Language<br><br>
+    <button onclick="nextQuestion(1)">Next</button>
+</div>
+
+<!-- Question 2 -->
+<div class="question">
+    <p>2. CSS ka use kis ke liye hota hai?</p>
+    <input type="radio" name="q2"> Styling web pages<br>
+    <input type="radio" name="q2"> Database create karna<br><br>
+    <button onclick="prevQuestion(0)">Previous</button>
+    <button onclick="nextQuestion(2)">Next</button>
+</div>
+
+<!-- Question 3 -->
+<div class="question">
+    <p>3. HTML me image kaunsi tag se lagti hai?</p>
+    <input type="radio" name="q3"> &lt;img&gt;<br>
+    <input type="radio" name="q3"> &lt;image&gt;<br><br>
+    <button onclick="prevQuestion(1)">Previous</button>
+    <button onclick="nextQuestion(3)">Next</button>
+</div>
+
+<!-- Question 4 -->
+<div class="question">
+    <p>4. CSS me text ka color kaise change karte hai?</p>
+    <input type="radio" name="q4"> color: red;<br>
+    <input type="radio" name="q4"> font-color: red;<br><br>
+    <button onclick="prevQuestion(2)">Previous</button>
+    <button onclick="submitQuiz()">Submit Test</button>
+</div>
+
+<!-- Finish Screen -->
+<div id="finishScreen" style="display:none; text-align:center;">
+    <h2>🎉 Test Completed!</h2>
+    <p>Thank You for completing the quiz!</p>
+</div>
+
+<script>
+    let questions = document.querySelectorAll(".question");
+
+    function showQuestion(index) {
+        questions.forEach(q => q.classList.remove("active"));
+        questions[index].classList.add("active");
+    }
+
+    function nextQuestion(index) {
+        showQuestion(index);
+    }
+
+    function prevQuestion(index) {
+        showQuestion(index);
+    }
+
+    function submitQuiz() {
+        alert("Quiz submitted!");
+
+        // Hide all questions
+        questions.forEach(q => q.style.display = "none");
+
+        // Show finish screen
+        document.getElementById("finishScreen").style.display = "block";
+
+        // Hide after 3 seconds
+        setTimeout(() => {
+            document.getElementById("finishScreen").style.display = "none";
+        }, 3000);
+    }
+</script>
+
+</body>
+</html>
